@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Registro Lector{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-primary">Registro de Lector de Productos</h2>
+    <p class="text-muted">Este tipo de usuario solo puede visualizar productos.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary mt-3">
+            Registrar usuario lector
+        </button>
+    </form>
+</div>
+{% endblock %}
